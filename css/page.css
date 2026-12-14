@@ -1,0 +1,248 @@
+@font-face {
+    font-family: 'Inter';
+    src: url('../font/Inter_24pt-Regular.ttf');
+}
+
+@font-face {
+    font-family: 'cb5220';
+    src: url('../font/cd5220.ttf');
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter';
+    transition: 0.5s;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    background: none;
+}
+
+main {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #ffffff99;
+    background-image: url('../img/background_music.png');
+    background-repeat: repeat-y;
+    background-size: 200%;
+    background-position: 50% 0;
+    background-blend-mode: overlay;
+    gap: 5%;
+    transition: 0.5s;
+}
+
+.bingo_title {
+    visibility: hidden;
+    width: 70%;
+    font-size: 2.1em;
+    text-align: center;
+    color: #6d00cc;
+}
+
+.bingo_container {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    align-items: center;
+    width: 70%;
+    height: 30%;
+
+    .bingo_disk {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: baseline;
+        background-color: #6d00cc;
+        background-image: url('../img/player_back.png');
+        background-size: cover;
+        border-radius: 20px;
+        width: 100%;
+        height: 100%;
+        filter: drop-shadow(0 0 5px #000);
+
+
+        .vinil {
+            margin: auto 5%;
+            width: 80%;
+            animation: animation_rotate 30s linear paused;
+            filter: drop-shadow(0 0 5px #000);
+        }
+
+        .pin {
+            position: absolute;
+            right: 3%;
+            top: 17%;
+            width: 35%;
+            transform-origin: 95% 5%;
+            transform: rotate(5deg);
+            filter: drop-shadow(0 0 5px #000);
+        }
+
+        /* .pin:hover {
+            transform: rotate(-10deg);
+        } */
+
+        .lamp_btn {
+            padding: 13px 15px;
+            position: absolute;
+            bottom: 5%;
+            right: 5%;
+            background-color: #fff;
+            color: #6d00cc;
+            font-weight: 700;
+            font-family: 'cb5220';
+            border-radius: 50%;
+        }
+        
+
+        .bingo_div {
+            position: absolute;
+            top: 7%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: min(100%, 300px);
+            padding: 10px 0;
+            background-color: #000;
+            border-radius: 15px;
+            overflow: hidden;
+
+            .bingo_step {
+                font-family: 'cb5220';
+                color: #ad00cc;
+                font-size: 1.45em;
+                text-transform: uppercase;
+                text-wrap: nowrap;
+                transform: translateX(100%);
+                animation: animation_translate 10s linear infinite paused;
+
+            }
+
+
+        }
+    }
+}
+
+@keyframes animation_rotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(7200deg);
+    }
+}
+
+@keyframes animation_translate {
+    from {
+        transform: translateX(100%);
+    }
+
+    to {
+        transform: translate(-140%);
+    }
+}
+
+@keyframes animation_pin {
+    from, to {
+        transform: rotate(5deg);
+    } 33% {
+        transform: rotate(15deg);
+    } 66% {
+        transform: rotate(-10deg);
+    }
+}
+
+.bingo_elements {
+    width: 70%;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+
+    button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100px;
+        padding: 15px 20px;
+        border-radius: 25px;
+        background-color: #6d00cc;
+    }
+
+    .cross_btn {
+        background-color: #990000;
+    }
+
+    img {
+        width: 70%;
+        filter: invert(1);
+    }
+}
+
+.result_section {
+    width: 90%;
+    height: 60%;
+    padding: 5%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    color: #fff;
+    background-color: #8d00cc;
+    background-image: url('../img/player_back.png');
+    border-radius: 20px;
+
+    .result_title {
+        font-size: 2em;
+        text-align: center;
+    }
+    
+    .result_list {
+        height: 60%;
+        width: 100%;
+        overflow: scroll;   
+
+        p {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            width: 100%;
+            padding: 5% 0;
+            border-bottom: 2px solid #fff;
+            font-size: 1.5em;
+        }
+
+        p:last-of-type {
+            border: none;
+        }
+
+        span {
+            display: block;
+            min-width: 10%;
+            text-align: center;
+            background-color: #fff;
+            color: #6d00cc;
+            border-radius: 5px;
+        }
+    }
+
+    .result_btn {
+        width: 30%;
+        padding: 5%;
+        border-radius: 20px;
+        /* background-color: #fff; */
+
+        img {
+            width: 90%;
+            filter: invert(1);
+        }
+    }
+
+}
